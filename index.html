@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Algoritmo de Coma</title>
+
+<style>
+body {
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: Arial;
+  padding: 20px;
+}
+
+/* ==== TU CSS ==== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.wrap { padding: 12px 0; }
+.section { margin-bottom: 10px; border-radius: 12px; overflow: hidden; border: 1px solid #334155; }
+.section-header { padding: 10px 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 500; font-size: 14px; }
+.section-body { padding: 12px 14px; font-size: 13px; line-height: 1.6; display: none; }
+.section-body.open { display: block; }
+.chevron { transition: transform 0.2s; }
+.chevron.open { transform: rotate(180deg); }
+</style>
+
+</head>
+
+<body>
+
+<div class="wrap">
+
+<h2>🧠 Coma / Alteración del sensorio</h2>
+
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    1 · Clasificar nivel de conciencia
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+    Glasgow + FOUR score. GCS &lt; 8 → intubar.
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    2 · ABC + D
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+    Airway, Breathing, Circulation + Dextrosa.
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    3 · TOMES
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+    Tóxicos, Orgánico, Metabólico, Endocrino, Seizure.
+  </div>
+</div>
+
+</div>
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const chev = header.querySelector('.chevron');
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
